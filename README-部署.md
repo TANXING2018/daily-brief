@@ -17,8 +17,10 @@
 > ①模板消息正文会被微信折叠不显示，弃用为兜底（带 url 跳 GitHub Actions 全文）；
 > ②**微信接口对 \uXXXX 转义 JSON 有渲染 bug（显示成 u3010 码），必须 ensure_ascii=False
 > 原始 UTF-8 body 直传**（daily_brief.py 的 wx_post 函数）。测试号四把钥匙
-> WEIXIN_APPID/SECRET/OPENID/TEMPLATE_ID 已配。Server酱（用户网络打不开 ftqq 域名）与
-> QQ 邮箱通道（MAIL_USER/MAIL_PASS）代码保留未启用。
+> WEIXIN_APPID/SECRET/OPENID/TEMPLATE_ID 已配。Server酱（用户网络打不开 ftqq 域名）代码保留未启用。
+> **QQ 邮箱通道（MAIL_USER/MAIL_PASS）2026-12-06 停用**：workflow 不再把 MAIL_* 透传给脚本，
+> 脚本邮件分支自动跳过；代码与 Secrets 保留，恢复只需把 workflow 里那两行 env 加回来。
+> 当前唯一推送渠道=微信服务号。
 
 ---
 

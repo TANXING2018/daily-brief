@@ -32,8 +32,7 @@ jobs:
           WEIXIN_TEMPLATE_ID: ${{ secrets.WEIXIN_TEMPLATE_ID }}
           SERVERCHAN_KEY: ${{ secrets.SERVERCHAN_KEY }}
           HITHINK_FINANCE_API_KEY: ${{ secrets.HITHINK_FINANCE_API_KEY }}  # 同花顺快讯第四源（2026-11-14）
-          MAIL_USER: ${{ secrets.MAIL_USER }}
-          MAIL_PASS: ${{ secrets.MAIL_PASS }}
+          # MAIL_USER / MAIL_PASS 不再透传：邮件渠道 2026-12-06 停用（只保留微信服务号推送），脚本邮件分支自动跳过
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}  # 反馈 issue 读写（运行时自动生成）
           ZHIPU_MODEL: ${{ vars.ZHIPU_MODEL }}  # 可选；不设则脚本用默认
         run: python daily_brief.py
